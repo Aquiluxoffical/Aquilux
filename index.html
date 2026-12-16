@@ -28,7 +28,7 @@
 /* ==========================================================================
    iOS 27 Liquid Glass Aesthetic & SF Typography System
    ========================================================================== */
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400&family=SF+Pro+Display:wght@300;400;500;600;700&family=Inter:wght@200;300;400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400&family=Inter:wght@200;300;400;500;600&display=swap');
 
 :root {
   --bg: #f2f2f7;
@@ -365,6 +365,200 @@ body { top: 0dvh !important; }
 .btn:hover { transform: scale(1.06); box-shadow: 0 10px 30px rgba(255, 255, 255, 0.35); }
 
 /* ==========================================================================
+   DOOMSDAY REVEAL SECTION & ATMOSPHERIC ANIMATION
+   ========================================================================== */
+.upcoming-section-wrapper {
+  position: relative;
+  width: 100%;
+  padding: 90px 6% 85px 6%;
+  background: radial-gradient(circle at 50% 38%, #240c08 0%, #0c0a0b 52%, #030304 100%);
+  color: #ffffff;
+  overflow: hidden;
+  border-top: 1px solid rgba(255, 85, 45, 0.22);
+  border-bottom: 1px solid rgba(255, 85, 45, 0.22);
+  animation: sectionRiseUp 0.9s var(--ease-ios) both;
+}
+
+@keyframes sectionRiseUp {
+  from { opacity: 0; transform: translateY(36px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+#doomsdayBgCanvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.doomsday-eclipse-orb {
+  position: absolute;
+  top: 46%;
+  left: 50%;
+  width: 440px;
+  height: 440px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 72, 32, 0.26) 0%, rgba(180, 28, 12, 0.12) 45%, transparent 72%);
+  box-shadow: 0 0 90px rgba(255, 69, 28, 0.25), inset 0 0 50px rgba(255, 110, 50, 0.2);
+  z-index: 1;
+  pointer-events: none;
+  animation: doomsdayEclipsePulse 5s ease-in-out infinite alternate;
+}
+
+@keyframes doomsdayEclipsePulse {
+  0% { transform: translate(-50%, -50%) scale(0.92); opacity: 0.65; }
+  100% { transform: translate(-50%, -50%) scale(1.14); opacity: 1; }
+}
+
+.doomsday-vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center, transparent 35%, rgba(0, 0, 0, 0.78) 100%);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.upcoming-inner-wrap {
+  position: relative;
+  z-index: 2;
+  max-width: 1320px;
+  margin: 0 auto;
+}
+
+.doomsday-kicker {
+  text-align: center;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 4px;
+  color: #ff6b4a;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.doomsday-title {
+  color: #ffffff !important;
+  letter-spacing: 3px !important;
+  text-transform: uppercase;
+  font-size: 1.9rem !important;
+  text-align: center;
+  text-shadow: 0 4px 24px rgba(255, 75, 35, 0.35);
+}
+
+.upcoming-landscape-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 540px));
+  justify-content: center;
+  gap: 36px;
+  margin-top: 36px;
+}
+
+.upcoming-hype-card {
+  position: relative;
+  background: transparent;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow: hidden;
+}
+
+.upcoming-hype-card h3 {
+  color: #ffffff !important;
+  letter-spacing: 1.8px !important;
+}
+
+.hype-blurred-visual-card {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: rgba(10, 10, 12, 0.75);
+  border-radius: 22px;
+  border: 1px solid rgba(255, 95, 55, 0.32);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85), 0 0 35px rgba(255, 65, 30, 0.16);
+}
+
+.hype-blurred-visual-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain !important;
+  filter: blur(30px);
+  transform: scale(1.15);
+  opacity: 0.8;
+  transition: all 0.5s ease;
+}
+
+.hype-overlay-container {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(12px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  padding: 28px;
+  z-index: 5;
+}
+
+.coming-soon-badge {
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: #ffffff;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  padding: 6px 18px;
+  text-transform: uppercase;
+  border-radius: var(--radius-pill);
+}
+
+.hype-notify-action-btn {
+  background: #ffffff;
+  border: none;
+  color: #000000;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 12px 32px;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  transition: transform 0.3s var(--spring-ios);
+}
+.hype-notify-action-btn:hover { transform: scale(1.05); }
+
+.countdown-clock-dock {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+}
+.countdown-segment-node {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: 28px;
+  font-weight: 300;
+  color: #ffffff;
+  letter-spacing: 1px;
+  min-width: 45px;
+}
+.countdown-segment-node span {
+  font-size: 8px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  opacity: 0.6;
+  margin-top: 4px;
+  color: #ffffff;
+}
+
+/* ==========================================================================
    3D RACK SYSTEM (Horizontal Store Rack view)
    ========================================================================== */
 section { padding: 100px 6%; }
@@ -374,10 +568,9 @@ section { padding: 100px 6%; }
     position: relative;
     width: 100%;
     overflow: hidden;
-    perspective: 1200px; /* 3D Depth Engine */
+    perspective: 1200px;
 }
 
-/* Metal hanging rod simulation */
 .rack-bar-visual {
     position: absolute;
     top: 45px;
@@ -407,7 +600,6 @@ html[data-theme="dark"] .rack-bar-visual, html[data-theme="olive"] .rack-bar-vis
     -webkit-overflow-scrolling: touch;
 }
 
-/* Hide scrollbars for absolute clean look */
 .grid::-webkit-scrollbar { display: none; }
 .grid { -ms-overflow-style: none; scrollbar-width: none; }
 
@@ -415,7 +607,7 @@ html[data-theme="dark"] .rack-bar-visual, html[data-theme="olive"] .rack-bar-vis
     flex: 0 0 320px;
     scroll-snap-align: center;
     transform-style: preserve-3d;
-    transform-origin: top center; /* Hinge from the top like a hanger */
+    transform-origin: top center;
     will-change: transform, opacity;
     position: relative;
     z-index: 1;
@@ -424,7 +616,6 @@ html[data-theme="dark"] .rack-bar-visual, html[data-theme="olive"] .rack-bar-vis
     flex-direction: column;
 }
 
-/* Hanger Graphic (Hooks onto the metal rod) */
 .card::before {
     content: '';
     position: absolute;
@@ -542,22 +733,6 @@ button, input, textarea, select { font-family: inherit; }
 
 footer { padding: 80px 8%; border-top: 1px solid var(--line); text-align: center; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--text-secondary); }
 
-/* Upcoming Drop Cards */
-.upcoming-section-wrapper { padding: 100px 6% 60px 6%; }
-.upcoming-landscape-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 36px; margin-top: 40px; }
-.upcoming-hype-card { position: relative; background: transparent; display: flex; flex-direction: column; align-items: center; overflow: hidden; }
-.hype-blurred-visual-card { position: relative; width: 100%; aspect-ratio: 16 / 10; overflow: hidden; background: #000000; border-radius: 20px; }
-.hype-blurred-visual-card img { width: 100%; height: 100%; object-fit: contain !important; filter: blur(30px); transform: scale(1.15); opacity: 0.8; transition: all 0.5s ease; }
-
-.hype-overlay-container { position: absolute; inset: 0; background: rgba(0, 0, 0, 0.4); backdrop-filter: blur(12px); display: flex; flex-direction: column; justify-content: space-between; align-items: center; padding: 28px; z-index: 5; }
-.coming-soon-badge { background: rgba(255, 255, 255, 0.15); backdrop-filter: blur(16px); border: 1px solid rgba(255, 255, 255, 0.3); color: #ffffff; font-size: 9px; font-weight: 700; letter-spacing: 3px; padding: 6px 18px; text-transform: uppercase; border-radius: var(--radius-pill); }
-.hype-notify-action-btn { background: #ffffff; border: none; color: #000000; font-size: 10px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; padding: 12px 32px; border-radius: var(--radius-pill); cursor: pointer; transition: transform 0.3s var(--spring-ios); }
-.hype-notify-action-btn:hover { transform: scale(1.05); }
-
-.countdown-clock-dock { display: flex; gap: 20px; justify-content: center; align-items: center; width: 100%; }
-.countdown-segment-node { display: flex; flex-direction: column; align-items: center; font-size: 28px; font-weight: 300; color: #ffffff; letter-spacing: 1px; min-width: 45px; }
-.countdown-segment-node span { font-size: 8px; font-weight: 600; text-transform: uppercase; letter-spacing: 1.5px; opacity: 0.6; margin-top: 4px; color: #ffffff; }
-
 @media screen and (min-width: 768px) and (max-width: 1180px) {
   header { width: 95%; padding: 12px 20px !important; }
   .account-sidebar-panel, .cart-sidebar-panel { width: 400px; }
@@ -582,6 +757,7 @@ footer { padding: 80px 8%; border-top: 1px solid var(--line); text-align: center
   .filter-split-container { width: 100%; }
   .search-ai-dock { max-width: 100%; }
   .title { font-size: 2rem; margin-bottom: 24px; }
+  .upcoming-section-wrapper { padding: 70px 6% 65px 6%; }
   .upcoming-landscape-grid { grid-template-columns: 1fr !important; gap: 20px; }
 }
 </style>
@@ -804,10 +980,24 @@ footer { padding: 80px 8%; border-top: 1px solid var(--line); text-align: center
   </div>
 </section>
 
+<!-- Doomsday / Upcoming Reveals Section (Moved Above Shop with Atmospheric Animation) -->
+<section id="upcoming" class="upcoming-section-wrapper" style="display: none;">
+  <canvas id="doomsdayBgCanvas"></canvas>
+  <div class="doomsday-eclipse-orb"></div>
+  <div class="doomsday-vignette"></div>
+
+  <div class="upcoming-inner-wrap">
+    <div class="doomsday-kicker">LIMITED ARCHIVE DROP</div>
+    <div class="title doomsday-title">Reveals In</div>
+    <div id="upcomingProductContainer" class="upcoming-landscape-grid"></div>
+  </div>
+</section>
+
 <section id="shop">
  <div class="marquee">
    <div class="marquee-track">
-     <span>✦ NEW DROP ✦ PREMIUM LUXURY ✦ EXPRESS SHIPPING ✦ AQUILUX ✦ OWN. YOUR. ALTITUDE. ✦</span>
+     <span>✦ NEW DROP ✦ DOOMSDAY COLLECTION ✦ PREMIUM LUXURY ✦ EXPRESS SHIPPING ✦ AQUILUX ✦ OWN. YOUR. ALTITUDE. ✦</span>
+     <span>✦ NEW DROP ✦ DOOMSDAY COLLECTION ✦ PREMIUM LUXURY ✦ EXPRESS SHIPPING ✦ AQUILUX ✦ OWN. YOUR. ALTITUDE. ✦</span>
    </div>
  </div> 
  
@@ -831,6 +1021,7 @@ footer { padding: 80px 8%; border-top: 1px solid var(--line); text-align: center
        <div class="filter-split-container">
            <select id="collectionFilter">
              <option value="all">All Collections</option>
+             <option value="Doomsday">Doomsday Collection</option>
              <option value="T-shirt">T-shirts</option>
              <option value="Hoodies">Hoodies</option>
              <option value="Oversize T-shirt">Oversize T-shirts</option>
@@ -849,17 +1040,11 @@ footer { padding: 80px 8%; border-top: 1px solid var(--line); text-align: center
    </div>
  </div>
  
- <!-- Updated 3D Hanger Rack System -->
+ <!-- 3D Hanger Rack System -->
  <div class="grid-container">
      <div class="rack-bar-visual"></div>
      <div class="grid" id="grid"></div>
  </div>
-
-</section>
-
-<section id="upcoming" class="upcoming-section-wrapper" style="display: none; border-top:1px solid var(--line); max-width:1440px; margin:0 auto;">
-  <div class="title" style="letter-spacing: 2px; text-transform: uppercase; font-size: 1.6rem; text-align: center;">Reveals In</div>
-  <div id="upcomingProductContainer" class="upcoming-landscape-grid"></div>
 </section>
 
 <footer>
@@ -888,7 +1073,7 @@ window.addEventListener('DOMContentLoaded', () => {
     const tag = document.getElementById('draggable-tag');
     const string = document.querySelector('.hanging-string');
     let startY = 0, currentY = 0, isDragging = false;
-    const detachThreshold = 140; // Pixels to pull before it snaps
+    const detachThreshold = 140;
 
     function startDrag(e) {
         if(e.type === 'touchstart' && e.cancelable) e.preventDefault();
@@ -900,12 +1085,11 @@ window.addEventListener('DOMContentLoaded', () => {
 
     function drag(e) {
         if (!isDragging) return;
-        if(e.type === 'touchmove' && e.cancelable) e.preventDefault(); // Prevent scrolling while pulling
+        if(e.type === 'touchmove' && e.cancelable) e.preventDefault();
         
         const y = e.type.includes('mouse') ? e.clientY : e.touches[0].clientY;
         currentY = Math.max(0, y - startY); 
         
-        // Elastic resistance effect
         const resistanceY = currentY * 0.6;
         
         tag.style.transform = `translateY(${resistanceY}px) rotate(${resistanceY * 0.04}deg)`;
@@ -921,7 +1105,6 @@ window.addEventListener('DOMContentLoaded', () => {
         isDragging = false;
         tag.classList.remove('dragging');
         
-        // Elastic snap-back if not pulled hard enough
         tag.style.transform = `translateY(0px) rotate(0deg)`;
         string.style.height = `180px`;
         tag.style.transition = 'transform 0.4s var(--spring-ios)';
@@ -934,17 +1117,15 @@ window.addEventListener('DOMContentLoaded', () => {
 
     function detachTag(finalY) {
         isDragging = false;
-        window.triggerHapticFeedback(50); // Heavy snap vibration
+        window.triggerHapticFeedback(50);
         sessionStorage.setItem('aquilux_unboxed', 'true');
         
-        // Lock final physical coordinates before falling
         tag.style.setProperty('--drag-y', `${finalY}px`);
         tag.style.setProperty('--drag-rot', `${finalY * 0.04}deg`);
         
         string.classList.add('snapped');
         tag.classList.add('falling');
 
-        // Fade out environment
         setTimeout(() => {
             overlay.classList.add('hidden');
             setTimeout(() => {
@@ -953,12 +1134,10 @@ window.addEventListener('DOMContentLoaded', () => {
         }, 800);
     }
 
-    // Mouse Events
     tag.addEventListener('mousedown', startDrag);
     window.addEventListener('mousemove', drag);
     window.addEventListener('mouseup', endDrag);
 
-    // Touch Events for Mobile
     tag.addEventListener('touchstart', startDrag, {passive: false});
     window.addEventListener('touchmove', drag, {passive: false});
     window.addEventListener('touchend', endDrag);
@@ -978,21 +1157,17 @@ window.updateRack3DEffect = function() {
         const cardRect = card.getBoundingClientRect();
         const cardCenter = cardRect.left + cardRect.width / 2;
         const distFromCenter = cardCenter - gridCenter;
-        // Normalize against screen width
         const normalizeDist = distFromCenter / (window.innerWidth / 1.5);
 
-        // Compute 3D physics for rack hanging effect
-        let rotateY = normalizeDist * 55;  // Rotate sideways when far
-        let rotateZ = normalizeDist * -3;  // Slight swing tilt
-        let translateZ = Math.abs(normalizeDist) * -250; // Push back into depth
-        let translateX = normalizeDist * -20; // Create slight overlap
-        let scale = 1 - Math.abs(normalizeDist) * 0.05; // Slightly smaller at edges
+        let rotateY = normalizeDist * 55;
+        let rotateZ = normalizeDist * -3;
+        let translateZ = Math.abs(normalizeDist) * -250;
+        let translateX = normalizeDist * -20;
+        let scale = 1 - Math.abs(normalizeDist) * 0.05;
 
-        // Clamp extreme angles so it doesn't break
         if (rotateY > 75) rotateY = 75;
         if (rotateY < -75) rotateY = -75;
 
-        // Apply dynamically updated physics
         card.style.transform = `translateX(${translateX}px) translateZ(${translateZ}px) rotateY(${rotateY}deg) rotateZ(${rotateZ}deg) scale(${scale})`;
         card.style.opacity = 1 - (Math.abs(normalizeDist) * 0.3);
         card.style.zIndex = Math.round(100 - Math.abs(distFromCenter));
@@ -1013,6 +1188,77 @@ document.addEventListener("DOMContentLoaded", () => {
     }
     window.addEventListener("resize", () => requestAnimationFrame(window.updateRack3DEffect), {passive: true});
 });
+</script>
+
+<!-- Doomsday Rising Embers & Ash Particle Engine -->
+<script>
+let doomsdayAnimFrame = null;
+
+window.startDoomsdayBackground = function() {
+    const canvas = document.getElementById("doomsdayBgCanvas");
+    const section = document.getElementById("upcoming");
+    if (!canvas || !section || section.style.display === "none") return;
+
+    const ctx = canvas.getContext("2d");
+    let width = canvas.width = section.offsetWidth;
+    let height = canvas.height = section.offsetHeight;
+
+    window.addEventListener("resize", () => {
+        if (section.style.display !== "none") {
+            width = canvas.width = section.offsetWidth;
+            height = canvas.height = section.offsetHeight;
+        }
+    }, { passive: true });
+
+    const particles = Array.from({ length: 55 }, () => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        size: Math.random() * 2.6 + 0.8,
+        speedY: -(Math.random() * 0.9 + 0.35),
+        speedX: (Math.random() - 0.5) * 0.6,
+        alpha: Math.random() * 0.7 + 0.25,
+        isEmber: Math.random() > 0.28,
+        flicker: Math.random() * Math.PI * 2
+    }));
+
+    if (doomsdayAnimFrame) cancelAnimationFrame(doomsdayAnimFrame);
+
+    function renderParticles() {
+        if (section.style.display === "none") return;
+        ctx.clearRect(0, 0, width, height);
+
+        particles.forEach(p => {
+            p.x += p.speedX + Math.sin(p.flicker) * 0.25;
+            p.y += p.speedY;
+            p.flicker += 0.04;
+
+            if (p.y < -10) {
+                p.y = height + 10;
+                p.x = Math.random() * width;
+            }
+            if (p.x < -10) p.x = width + 10;
+            if (p.x > width + 10) p.x = -10;
+
+            const currentAlpha = Math.max(0.1, p.alpha * (0.7 + 0.3 * Math.sin(p.flicker)));
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+
+            if (p.isEmber) {
+                ctx.fillStyle = `rgba(255, ${Math.floor(85 + Math.random() * 65)}, 35, ${currentAlpha})`;
+                ctx.shadowBlur = 10;
+                ctx.shadowColor = "rgba(255, 70, 25, 0.85)";
+            } else {
+                ctx.fillStyle = `rgba(190, 190, 200, ${currentAlpha * 0.45})`;
+                ctx.shadowBlur = 0;
+            }
+            ctx.fill();
+        });
+
+        doomsdayAnimFrame = requestAnimationFrame(renderParticles);
+    }
+
+    renderParticles();
+};
 </script>
 
 <script type="module">
@@ -1041,8 +1287,6 @@ let visitorSessionId = sessionStorage.getItem("aquilux_visitor_session");
 if (!visitorSessionId) {
     visitorSessionId = "user_" + Math.random().toString(36).substring(2, 10);
     sessionStorage.setItem("aquilux_visitor_session", visitorSessionId);
-    
-    // Increment Total Store Visits
     setDoc(doc(db, "analytics", "live_stats"), { total_visits: increment(1) }, { merge: true }).catch(console.error);
 }
 
@@ -1060,7 +1304,7 @@ function sendLiveUserPresenceHeartbeat() {
 }
 
 sendLiveUserPresenceHeartbeat();
-setInterval(sendLiveUserPresenceHeartbeat, 15000); // Pulse every 15s
+setInterval(sendLiveUserPresenceHeartbeat, 15000);
 
 document.getElementById("loginBtn").addEventListener("click", async () => {
  try { await signInWithPopup(auth, provider); } 
@@ -1139,6 +1383,16 @@ let currentViewMode = "default"; let activeTargetProduct = null;
 
 window.cart = JSON.parse(localStorage.getItem("aquilux_cart") || "[]");
 window.wishlist = JSON.parse(localStorage.getItem("aquilux_wishlist") || "[]");
+
+function parseLaunchTimestamp(rawLaunch) {
+    if (!rawLaunch) return null;
+    let cleanDateStr = String(rawLaunch).trim().replace(/\//g, '-');
+    if (!cleanDateStr.includes('T') && cleanDateStr.includes(' ')) {
+        cleanDateStr = cleanDateStr.replace(' ', 'T');
+    }
+    const ts = Date.parse(cleanDateStr);
+    return Number.isNaN(ts) ? null : ts;
+}
 
 window.handleSmoothScrollToTop = function(event) { if(event) event.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); };
 
@@ -1265,13 +1519,7 @@ async function loadProducts() {
        if(!p.product) return; 
        let pId = p.id || p.ID || p.product.replace(/\s+/g, '-');
        let rawLaunch = p.launchDate || p.launchdate || null;
-       let launchTimestamp = null;
-       
-       if (rawLaunch) {
-           let cleanDateStr = String(rawLaunch).trim().replace(/\//g, '-');
-           if(!cleanDateStr.includes('T') && cleanDateStr.includes(' ')) { cleanDateStr = cleanDateStr.replace(' ', 'T'); }
-           launchTimestamp = Date.parse(cleanDateStr);
-       }
+       let launchTimestamp = parseLaunchTimestamp(rawLaunch);
 
        if (launchTimestamp && launchTimestamp > nowTime) {
            upcomingHypeFound = true;
@@ -1288,7 +1536,7 @@ async function loadProducts() {
                            <button class="hype-notify-action-btn" data-link="${upcomingLink}">Notify Me</button>
                        </div>
                    </div>
-                   <h3 style="font-family:'SF Pro Display', sans-serif; font-size:13px; font-weight:600; text-transform:uppercase; letter-spacing:1px; margin-top:16px; text-align:center;">${p.product || 'Upcoming Drop'}</h3>
+                   <h3 style="font-family:'SF Pro Display', sans-serif; font-size:13px; font-weight:600; text-transform:uppercase; letter-spacing:1.8px; margin-top:16px; text-align:center;">${p.product || 'Upcoming Drop'}</h3>
                </div>
            `;
            initiateIndividualCountdown(launchTimestamp, targetClockNodeId);
@@ -1300,7 +1548,12 @@ async function loadProducts() {
    });
 
    const upcomingSection = document.getElementById("upcoming");
-   if (upcomingSection) { upcomingSection.style.display = upcomingHypeFound ? "block" : "none"; }
+   if (upcomingSection) {
+       upcomingSection.style.display = upcomingHypeFound ? "block" : "none";
+       if (upcomingHypeFound && typeof window.startDoomsdayBackground === "function") {
+           window.startDoomsdayBackground();
+       }
+   }
 
    window.currentProducts = [...activeMarketDisplayItems];
    window.displayProducts(window.currentProducts);
@@ -1337,6 +1590,8 @@ function initiateIndividualCountdown(targetTime, elementId) {
 window.displayProducts = function(list = window.products) {
  window.currentProducts = list; const g = document.getElementById("grid"); if(!g) return;
  g.innerHTML = "";
+ const isTryMode = currentViewMode === "try";
+ const trackTransform = isTryMode ? "translateX(-50%)" : "translateX(0%)";
  
  list.forEach((p) => {
    if(!p.product) return;
@@ -1355,20 +1610,20 @@ window.displayProducts = function(list = window.products) {
         </svg>
      </button>
      
-     <div class="card-img-wrapper" data-link="${productLink}" data-pname="${p.product}">
+     <div class="card-img-wrapper ${isTryMode ? 'showing-try' : ''}" data-link="${productLink}" data-pname="${p.product}">
        <span class="try-now-badge-tag">TRY VIEW</span>
        <div class="heart-pop-icon">
            <svg width="40" height="40" viewBox="0 0 24 24" fill="currentColor">
                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
            </svg>
        </div>
-       <div class="carousel-slides-track">
+       <div class="carousel-slides-track" style="transform: ${trackTransform};">
          <img src="${primaryViewSrc}" onerror="this.src='https://i.ibb.co/KcK5JqBf/IMG-0068.png'">
          <img src="${tryModelSrc}" onerror="this.src='https://i.ibb.co/KcK5JqBf/IMG-0068.png'">
        </div>
        <div class="carousel-dots-indicator">
-           <span class="carousel-dot active"></span>
-           <span class="carousel-dot"></span>
+           <span class="carousel-dot ${!isTryMode ? 'active' : ''}"></span>
+           <span class="carousel-dot ${isTryMode ? 'active' : ''}"></span>
        </div>
      </div>
      
@@ -1390,7 +1645,7 @@ window.displayProducts = function(list = window.products) {
  });
 
  document.querySelectorAll('.card-img-wrapper').forEach(wrapper => {
-     let startX = 0; let currentSlide = 0; let lastTapTime = 0;
+     let startX = 0; let currentSlide = isTryMode ? 1 : 0; let lastTapTime = 0;
      const track = wrapper.querySelector('.carousel-slides-track');
      const dots = wrapper.querySelectorAll('.carousel-dot');
      const heart = wrapper.querySelector('.heart-pop-icon');
@@ -1430,7 +1685,6 @@ window.displayProducts = function(list = window.products) {
      btn.addEventListener('click', function() { window.triggerHapticFeedback(20); window.openQuickViewSheet(this.dataset.pid); });
  });
 
- // Re-apply 3D Physics to the newly rendered HTML for the Rack effect
  setTimeout(() => {
      if(typeof window.updateRack3DEffect === 'function') {
          window.updateRack3DEffect();
@@ -1504,13 +1758,15 @@ function executeUnifiedFiltering() {
     let compiledList = window.products.filter(p => {
         if(!p.product) return false;
         const nowTime = new Date().getTime();
-        let launchTimestamp = p.launchDate || p.launchdate ? Date.parse(p.launchDate || p.launchdate) : null;
+        let launchTimestamp = parseLaunchTimestamp(p.launchDate || p.launchdate || null);
         return !launchTimestamp || launchTimestamp <= nowTime;
     });
 
     if (collectionVal !== "all") {
         compiledList = compiledList.filter(p => {
             const cat = (p.category || "").toLowerCase();
+            const prodName = (p.product || "").toLowerCase();
+            if (collectionVal === "Doomsday") return cat.includes("doomsday") || cat.includes("doosday") || prodName.includes("doomsday");
             if (collectionVal === "T-shirt") return cat.includes("t-shirt");
             if (collectionVal === "Hoodies") return cat.includes("hoodie");
             if (collectionVal === "Oversize T-shirt") return cat.includes("oversize");
@@ -1612,7 +1868,7 @@ window.draw = function() {
 };
 
 // ==========================================
-// 🚀 IP Tracking & API Update
+// IP Tracking & Telegram Alert
 // ==========================================
 async function getUserIP() {
     try {
@@ -1624,7 +1880,6 @@ async function getUserIP() {
     }
 }
 
-// Maine isko POST request bana diya hai aur token correct kar diya hai
 async function triggerTelegramNotificationAlert(messageText) {
     const botToken = "8892397338:AAEEDt5xZnDLSv5lnUuuVejrJfQlfEqVj64"; 
     const chatId = "656520549";
@@ -1682,16 +1937,15 @@ window.addEventListener("DOMContentLoaded", () => {
     fab.addEventListener("click", () => { window.triggerHapticFeedback(15); chatPanel.classList.toggle("active"); });
     chatClose.addEventListener("click", () => chatPanel.classList.remove("active"));
 
-    // ==========================================
-    // 🚀 Chat Send Logic (Fetches details and sends)
-    // ==========================================
     const handleSendChatMessage = async () => {
         const text = chatInput.value.trim(); if(!text) return;
         window.triggerHapticFeedback(15);
-        messagesBox.innerHTML += `<div class="chat-msg user">${text}</div>`;
+        const userBubble = document.createElement("div");
+        userBubble.className = "chat-msg user";
+        userBubble.textContent = text;
+        messagesBox.appendChild(userBubble);
         chatInput.value = ""; messagesBox.scrollTop = messagesBox.scrollHeight;
 
-        // Fetch User Details from UI/API
         const ipAddress = await getUserIP();
         const userNameElem = document.getElementById("drawerUserName");
         const userEmailElem = document.getElementById("drawerUserEmail");
@@ -1710,11 +1964,13 @@ window.addEventListener("DOMContentLoaded", () => {
 💬 *Query:* 
 _"${text}"_`;
 
-        // Send perfectly formatted message via POST
         triggerTelegramNotificationAlert(detailedMessage);
 
         setTimeout(() => {
-            messagesBox.innerHTML += `<div class="chat-msg bot">Our team has received your query. We will get back to you shortly.</div>`;
+            const botBubble = document.createElement("div");
+            botBubble.className = "chat-msg bot";
+            botBubble.textContent = "Our team has received your query. We will get back to you shortly.";
+            messagesBox.appendChild(botBubble);
             messagesBox.scrollTop = messagesBox.scrollHeight;
         }, 1000);
     };
